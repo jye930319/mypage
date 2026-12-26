@@ -50,7 +50,7 @@ const rpc=async(method,params)=>{const r=await fetch(RPC,{method:'POST',headers:
 const b64=u=>btoa(String.fromCharCode(...u)),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),wait=ms=>new Promise(r=>setTimeout(r,ms));
 let prov=null,ids=[],bal=0n,claims=[],busy=false;
 // Claim IDs are computed from the wallet address, so nothing has to be saved between visits.
-const mkIds=async()=>{for(let k=0;k<12;k++){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',enc('cytonic-withdraw|'+ME.toBase58()+'|'+k))).slice(0,16);ids.push({h,pk:pda(PROG,enc('claim-data'),h)})}};
+const mkIds=async()=>{for(let k=0;k<8;k++){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',enc('cytonic-withdraw|'+ME.toBase58()+'|'+k))).slice(0,16);ids.push({h,pk:pda(PROG,enc('claim-data'),h)})}};
 const paint=()=>{$('bal').textContent=usd(bal)+' USDC';const on=!!prov&&!busy;$('connect').disabled=!!prov;if(prov)$('connect').textContent='Connected: Hx8c…ajyQ';
 $('test').disabled=!on||bal<1000000n||claims.length>0;$('rest').disabled=!on||bal===0n||claims.length===0;$('rest').textContent=claims.length?'Request the rest ('+usd(bal)+' USDC)':'Request the rest (after the test)';
 const b=$('claims');b.textContent='';if(!claims.length){const p=document.createElement('p');p.className='mute';p.textContent='No requests yet.';b.append(p)}
